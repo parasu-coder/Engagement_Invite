@@ -7,240 +7,224 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* Traditional Lilac Theme inspired by image_0.png */
         body { 
-            /* Subtle geometric lattice pattern similar to image_0.png background */
-            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"%3E%3Cpath d="M30 0L60 30L30 60L0 30Z" fill-opacity="0.05" fill="%23B666D2"/%3E%3C/svg%3E');
             background-color: #fdf7ff; 
             font-family: 'Poppins', sans-serif; 
             min-height: 100vh; 
             margin: 0; 
-            overflow-x: hidden; 
-        }
-        
-        /* Traditional Arch and Header style from image_0.png */
-        .header-card {
-            background-color: white;
-            border: 2px solid #C0C0C0; /* Silver border */
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(182, 102, 210, 0.15);
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 50px 30px;
-            text-align: center;
-            position: relative;
+            overflow-x: hidden;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"%3E%3Cpath d="M30 0L60 30L30 60L0 30Z" fill-opacity="0.03" fill="%23B666D2"/%3E%3C/svg%3E');
         }
 
-        /* The decorative arch line from the top of the invitation */
-        .traditional-arch {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80%;
-            height: 50px;
-            border-top: 3px solid #B666D2;
-            border-left: 3px solid #B666D2;
-            border-right: 3px solid #B666D2;
-            border-radius: 100px 100px 0 0;
-            opacity: 0.5;
-        }
-
-        h1.names-font { 
-            font-family: 'Merriweather', serif; /* A formal, traditional serif for the names */
-            color: #590d22; /* Darker traditional purple from text in image_0.png */
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 0;
-        }
-
-        .romantic-font { font-family: 'Dancing Script', cursive; }
-        
         .main-container { 
             display: flex; 
             justify-content: center; 
             align-items: center; 
-            padding: 20px; 
-            flex-direction: column; 
+            padding: 60px 20px; 
+            flex-direction: column;
+            position: relative;
         }
-        
-        /* Image Styling */
+
+        .decoration {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .flower-top-left { top: 20px; left: -30px; width: 280px; transform: rotate(-10deg); }
+        .flower-bottom-right { bottom: 80px; right: -30px; width: 280px; transform: rotate(170deg); }
+
+        .header-card {
+            background-color: white;
+            border: 1px solid #C0C0C0; /* Silver border */
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(182, 102, 210, 0.15);
+            max-width: 850px;
+            width: 100%;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1.names-font { 
+            font-family: 'Merriweather', serif;
+            color: #4a0e4e; 
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        .romantic-font { font-family: 'Dancing Script', cursive; }
+
         .couple-img {
             width: 100%;
             height: 350px;
             object-fit: cover;
-            border-radius: 20px;
-            border: 4px solid #C0C0C0; /* Silver Border */
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-            margin-bottom: 15px;
+            border-radius: 100px 100px 20px 20px;
+            border: 6px solid #fdf7ff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
         }
 
-        /* Date line styling from image_0.png (WEDNESDAY | MAY 27 | AT 4 PM) */
         .date-line {
-            font-family: 'Poppins', sans-serif;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #7f8c8d;
-            border-top: 2px solid #C0C0C0;
-            border-bottom: 2px solid #C0C0C0;
-            padding: 10px 0;
-            margin: 20px auto;
-            max-width: 600px;
-        }
-        .date-highlight {
-            font-weight: 700;
+            letter-spacing: 3px;
             color: #B666D2;
-            font-size: 1.4rem;
+            border-top: 1px solid #C0C0C0;
+            border-bottom: 1px solid #C0C0C0;
+            padding: 15px 0;
+            margin: 30px auto;
+            max-width: 500px;
+            font-weight: 600;
         }
 
-        /* Countdown */
         #countdownContainer { 
-            margin-top: 40px; 
+            margin-top: 50px; 
             text-align: center; 
-            background: white; 
-            padding: 30px; 
-            border-radius: 30px; 
-            border: 3px solid #C0C0C0; /* Silver Border */
             width: 100%; 
-            max-width: 600px;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            max-width: 750px;
         }
-
+        .timer-group {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(182, 102, 210, 0.1);
+            border: 1px solid #C0C0C0;
+            min-width: 120px;
+            margin: 10px 15px; /* Added spacing between countdown units */
+        }
         .timer-num { 
-            font-size: 2.5rem; 
+            font-size: 3rem; 
             font-weight: 700; 
-            color: #B666D2; /* Lilac */
-            margin-left: 10px; 
+            color: #B666D2;
+            display: block;
+            line-height: 1;
         }
-
         .timer-label { 
-            font-size: 1rem; 
-            color: #7f8c8d; /* Silver-tone text */
+            font-size: 0.9rem; 
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-top: 5px;
         }
 
         .location-box {
-            margin-top: 30px;
-            padding: 20px;
-            background: #fff8ff; /* Light lilac tint */
-            border-radius: 15px;
-            border: 2px dashed #C0C0C0; /* Silver dashed border */
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+            margin-top: 40px;
+            padding: 30px;
+            background: #fffaff;
+            border-radius: 25px;
+            border: 2px solid #C0C0C0;
         }
 
-        /* Specific placeholder to look like the QR code from image_0.png */
-        .qr-placeholder {
-            width: 120px;
-            height: 120px;
-            background-color: white;
-            border: 3px solid #B666D2;
-            border-radius: 15px;
+        .qr-container {
             margin: 20px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            color: #B666D2;
-            font-weight: bold;
-            box-shadow: 0 4px 10px rgba(182, 102, 210, 0.2);
-            /* Creating the dotted pattern background seen in the QR from image_0.png */
-            background-image: radial-gradient(#B666D2 1px, transparent 1px);
-            background-size: 10px 10px;
+            display: inline-block;
+            padding: 15px;
+            background: white;
+            border-radius: 20px;
+            border: 2px solid #B666D2;
+            box-shadow: 0 5px 15px rgba(182, 102, 210, 0.1);
         }
-
+        .qr-container img {
+            width: 150px;
+            height: 150px;
+            display: block;
+        }
     </style>
 </head>
 <body>
 
     <main class="main-container">
-        <!-- Main Invitation Card Styled after image_0.png -->
+        <!-- Floating Romantic Decorations -->
+        <img src="https://img.freepik.com/free-vector/hand-drawn-floral-ornament_23-2148943361.jpg" class="decoration flower-top-left" alt="decor">
+        <img src="https://img.freepik.com/free-vector/hand-drawn-floral-ornament_23-2148943361.jpg" class="decoration flower-bottom-right" alt="decor">
+
         <div class="header-card">
-            <div class="traditional-arch"></div>
+            <p class="romantic-font fs-3" style="color: #B666D2;">Together with our families...</p>
+            <p class="text-muted">We cordially invite you to the Engagement Ceremony of</p>
             
-            <p class="fs-5 text-muted mb-4">We cordially Invite you to the Engagement Ceremony of</p>
-            
-            <div class="row align-items-center mb-5">
-                <!-- Groom -->
+            <div class="row align-items-center my-5">
                 <div class="col-md-5">
-                    <img src="https://via.placeholder.com/300x400?text=Parasuram+Photo" alt="Parasuram VR" class="couple-img">
+                    <img src="https://via.placeholder.com/400x500?text=Parasuram" alt="Parasuram VR" class="couple-img">
                     <h1 class="names-font">Parasuram VR</h1>
                 </div>
-                
-                <!-- Separator (the ornate '&' from image_0.png) -->
                 <div class="col-md-2">
-                    <div class="romantic-font" style="font-size: 5rem; color: #B666D2;">&</div>
+                    <div class="romantic-font" style="font-size: 5rem; color: #B666D2; opacity: 0.5;">&</div>
                 </div>
-
-                <!-- Bride -->
                 <div class="col-md-5">
-                    <img src="https://via.placeholder.com/300x400?text=Sakthi+Photo" alt="Sakthi Sekar" class="couple-img">
+                    <img src="https://via.placeholder.com/400x500?text=Sakthi" alt="Sakthi Sekar" class="couple-img">
                     <h1 class="names-font">Sakthi Sekar</h1>
                 </div>
             </div>
 
-            <div class="date-line row text-center">
-                <div class="col-4">Wednesday</div>
-                <div class="col-4 date-highlight">MAY 27</div>
-                <div class="col-4">AT 4 PM</div>
+            <div class="date-line">
+                Wednesday | May 27 | 2026
             </div>
-            <p class="text-muted fw-bold">2026</p>
+            <p class="fs-4 romantic-font" style="color: #4a0e4e;">at 4:00 PM IST</p>
 
             <div class="location-box">
-                <h4 class="fw-bold" style="color: #590d22; font-family: 'Merriweather', serif;">📍 Venue</h4>
-                <!-- Location details taken directly from image_0.png -->
-                <p class="fs-5">Ceelam Grand, Chennai</p>
+                <h4 class="fw-bold" style="color: #4a0e4e;">📍 Venue</h4>
+                <p class="fs-5 mb-0">Ceelam Grand, Chennai</p>
                 
-                <!-- QR Code Placeholder styled like the specific one in image_0.png -->
-                <div class="qr-placeholder">
-                    <div>SCAN<br>LOCATION</div>
+                <!-- Embedded User QR Code -->
+                <div class="qr-container">
+                    <a href='https://me-qr.com' border='0' style='cursor:pointer;display:block'>
+                        <img src='https://storage3.me-qr.com/qr/343347051.png?v=1777847556' alt='Venue Location QR'>
+                    </a>
                 </div>
-                
-                <a href="https://maps.google.com" target="_blank" class="btn btn-sm px-4 mt-2" style="background-color: #B666D2; color: white; border-radius: 50px;">Open in Google Maps</a>
+                <p class="small text-muted">Scan the QR code to find us on the map</p>
             </div>
         </div>
 
-        <!-- Countdown Timer -->
+        <!-- Spaced Countdown Timer -->
         <div id="countdownContainer">
-            <h3 class="romantic-font mb-4" style="font-size: 2.2rem; color: #B666D2;">The Celebration Begins In...</h3>
-            <div id="timer" class="d-flex justify-content-center align-items-baseline">
-                <div><span class="timer-num" id="days">00</span><div class="timer-label">Days</div></div>
-                <div><span class="timer-num" id="hours">00</span><div class="timer-label">Hours</div></div>
-                <div><span class="timer-num" id="minutes">00</span><div class="timer-label">Mins</div></div>
-                <div><span class="timer-num" id="seconds">00</span><div class="timer-label">Secs</div></div>
+            <h3 class="romantic-font mb-4" style="font-size: 2.5rem; color: #4a0e4e;">Counting down to our forever...</h3>
+            <div id="timer" class="d-flex justify-content-center flex-wrap">
+                <div class="timer-group">
+                    <span class="timer-num" id="days">00</span>
+                    <div class="timer-label">Days</div>
+                </div>
+                <div class="timer-group">
+                    <span class="timer-num" id="hours">00</span>
+                    <div class="timer-label">Hours</div>
+                </div>
+                <div class="timer-group">
+                    <span class="timer-num" id="minutes">00</span>
+                    <div class="timer-label">Minutes</div>
+                </div>
+                <div class="timer-group">
+                    <span class="timer-num" id="seconds">00</span>
+                    <div class="timer-label">Seconds</div>
+                </div>
             </div>
         </div>
     </main>
 
     <script>
-        function startCountdown() {
-            // Target date: May 27, 2026 16:00:00 IST (GMT+05:30)
-            // Updated to use the 2026 date from image_0.png
-            const targetDate = new Date("May 27, 2026 16:00:00 GMT+0530").getTime();
-
-            const interval = setInterval(function() {
+        function updateTimer() {
+            // Target: May 27, 2026 16:00:00 IST
+            const target = new Date("May 27, 2026 16:00:00 GMT+0530").getTime();
+            
+            setInterval(() => {
                 const now = new Date().getTime();
-                const distance = targetDate - now;
+                const diff = target - now;
 
-                if (distance < 0) {
-                    clearInterval(interval);
-                    document.getElementById("countdownContainer").innerHTML = "<h2 class='romantic-font' style='color: #B666D2; font-size: 3rem;'>The Day is Here! 💍</h2>";
+                if (diff < 0) {
+                    document.getElementById("timer").innerHTML = "<h2 class='romantic-font' style='color: #B666D2;'>The Celebration has Begun! 💍</h2>";
                     return;
                 }
 
-                const d = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const s = Math.floor((distance % (1000 * 60)) / 1000);
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
 
-                document.getElementById("days").innerHTML = d.toString().padStart(2, '0');
-                document.getElementById("hours").innerHTML = h.toString().padStart(2, '0');
-                document.getElementById("minutes").innerHTML = m.toString().padStart(2, '0');
-                document.getElementById("seconds").innerHTML = s.toString().padStart(2, '0');
+                document.getElementById("days").innerText = d.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = h.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = m.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = s.toString().padStart(2, '0');
             }, 1000);
         }
 
-        window.onload = startCountdown;
+        window.onload = updateTimer;
     </script>
 </body>
 </html>
